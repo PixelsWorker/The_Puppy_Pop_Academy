@@ -1,0 +1,16 @@
+import Link from "next/link";
+import { pages } from "@/content/pages";
+import { DownloadActions } from "@/components/download-actions";
+import { PageCard } from "@/components/page-card";
+
+export default function Home() {
+  const featured = ["/training/puppy-training", "/training/recall", "/training/lead-walking"].map((path) => pages.find((page) => page.path === path)!);
+  return <>
+    <section className="hero"><div className="hero-copy"><span className="eyebrow">Premium AI-powered dog training</span><h1>Train smarter.<br/><em>Bond deeper.</em></h1><p>Personalised training and practical guidance for the moments you share with your dog. Start with a goal, choose a lesson and grow together one small step at a time.</p><DownloadActions/><Link className="subtle-link" href="/how-it-works">See how the Academy works <span>→</span></Link></div><div className="hero-art"><img src="/branding/academy-logo-reference.jpeg" alt="The Puppy Pop Academy brand identity with its graduate puppy mascot"/><div className="hero-caption">A little practice goes a long way</div></div></section>
+    <section className="section section-narrow intro-block"><span className="eyebrow">Welcome to the Academy</span><h2>Training that fits real life with your dog.</h2><p>Whether you are welcoming a puppy, helping a rescue dog settle in or revisiting familiar skills, find a kind place to begin. The Academy combines a Training Library with app tools designed to support practice.</p><Link className="button" href="/how-it-works">See how it works</Link></section>
+    <section className="section tinted"><div className="section-heading"><div><span className="eyebrow">Start with a goal</span><h2>What would you like to make easier?</h2></div><Link className="text-link" href="/training">Browse all training →</Link></div><div className="card-grid">{featured.map((page) => <PageCard key={page.path} page={page}/>)}</div></section>
+    <section className="section feature-band"><div><span className="eyebrow">AI-powered tools, for everyday practice</span><h2>A little help at every stage of training.</h2><p>Explore personalised lessons, ask LUX AI Coach for ideas and review your progress. Feature availability, supported inputs and limits depend on the current app version and plan.</p><Link className="button button-light" href="/features">Explore features</Link></div><div className="feature-orbit"><span>Ask LUX</span><span>Practise</span><span>Look back</span><b>YOU +<br/>YOUR DOG</b></div></section>
+    <section className="section quote-block"><span className="eyebrow">Our approach</span><h2>Kind training. Small steps. More moments to enjoy together.</h2><p>Reward-based practice helps your dog learn which behaviours are worth repeating. Keep sessions positive, make each step achievable and let your dog's pace guide you.</p><Link className="text-link" href="/our-story/training-philosophy">Read our training philosophy →</Link></section>
+    <section className="final-cta"><span className="eyebrow">A premium training companion</span><h2>Your next great habit starts with one small step.</h2><p>Find a place to begin with The Puppy Pop Academy.</p><Link className="button" href="/how-it-works">Explore the Academy</Link></section>
+  </>;
+}
