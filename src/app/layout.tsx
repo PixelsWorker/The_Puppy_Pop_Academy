@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { TransitionProvider } from "@/components/motion/transition-provider";
+import { CustomCursor } from "@/components/motion/custom-cursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a><div className="demo-banner">Design preview · Content and app details are under review</div><SiteHeader /><main id="main">{children}</main><SiteFooter /></body></html>;
+  return <html lang="en"><body><TransitionProvider><CustomCursor /><a className="skip-link" href="#main">Skip to content</a><div className="demo-banner">Design preview · Content and app details are under review</div><SiteHeader /><main id="main">{children}</main><SiteFooter /></TransitionProvider></body></html>;
 }
