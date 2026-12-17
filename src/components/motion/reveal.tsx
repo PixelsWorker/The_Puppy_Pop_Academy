@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useMotionAllowed } from "./motion-preference";
 
 interface RevealProps {
   children: ReactNode;
@@ -15,9 +16,9 @@ interface RevealProps {
  * while hydrated clients get a subtle entrance transition.
  */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const { allowed } = useMotionAllowed();
 
-  if (shouldReduceMotion) {
+  if (!allowed) {
     return <div className={className}>{children}</div>;
   }
 

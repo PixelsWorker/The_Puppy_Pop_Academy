@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
+import { useMotionAllowed } from "@/components/motion/motion-preference";
 
 export interface PhoneScreenData {
   eyebrow: string;
@@ -21,7 +22,7 @@ interface PhoneShowcaseProps {
  * demo placeholder until genuine release screenshots are supplied.
  */
 export function PhoneShowcase({ screen, stepKey, caption }: PhoneShowcaseProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const { allowed } = useMotionAllowed();
 
   return (
     <div className="phone-showcase" role="img" aria-label={`Demo preview: ${screen.title}`}>
@@ -34,7 +35,7 @@ export function PhoneShowcase({ screen, stepKey, caption }: PhoneShowcaseProps) 
               className="phone-screen-inner"
               initial={false}
               animate={{ opacity: 1, y: 0 }}
-              exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+              exit={allowed ? { opacity: 0, y: -8 } : undefined}
               transition={{ duration: 0.25, ease: "easeOut" }}
             >
               {screen.badge && <span className="phone-badge">{screen.badge}</span>}
