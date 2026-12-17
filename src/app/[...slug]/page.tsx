@@ -9,6 +9,7 @@ import { Walkthrough, type WalkthroughStep } from "@/components/how-it-works/wal
 import { goals, indexes, pages } from "@/content/pages";
 import { longform, type ArticleDetail } from "@/content/longform";
 import { ContentBlocks, renderSourceText } from "@/components/content/detail-page";
+import { AcademyIcon } from "@/components/icons/fa-icon";
 
 
 
@@ -62,7 +63,7 @@ export default async function ContentRoute({ params }: { params: Promise<{ slug:
         <div className="category-browse-heading"><span className="eyebrow">{browseIntro[path]?.eyebrow ?? "Explore"}</span><h2 id="category-browse-title">{browseIntro[path]?.heading ?? `Explore ${entry.title}`}</h2><p>{browseIntro[path]?.body ?? entry.summary}</p></div>
         {carouselIndex ? <HorizontalTiltCarousel cards={indexPages} label={`${entry.title} categories`} /> : <div className="card-grid">{indexPages.map((item) => <PageCard key={item.path} page={item} />)}</div>}
         {path === "/training" && <p className="content-review-note">Supplied Training Library copy · app availability and lesson destinations require verification against the current release.</p>}
-        {path === "/training" && <div className="training-app-cta"><Link className="button" href="/go/app-store">View All Training <span aria-hidden="true">→</span></Link><span>App destination pending verification · public training topics remain available here</span></div>}
+        {path === "/training" && <div className="training-app-cta"><Link className="button" href="/go/app-store">View All Training <AcademyIcon name="arrowRight" className="size-3.5" /></Link><span>App destination pending verification · public training topics remain available here</span></div>}
       </section>}
       <div className="article-cta"><h2>Choose a small next step.</h2><p>Explore a training topic or see how the Academy works.</p><Link className="button" href="/how-it-works">How It Works</Link></div>
     </div>
@@ -78,13 +79,28 @@ function renderText(text: string) {
 
 function HowItWorks({ page, detail }: { page: (typeof pages)[number]; detail: ArticleDetail }) {
   const stepSection = detail.sections[0];
+  const stepScreens = [
+    { eyebrow: "DOG PROFILE", title: "Tell us about your dog", subtitle: "Age, routine & first goal", ctaLabel: "Save profile", badge: "Step 1", mode: "profile" as const },
+    { eyebrow: "SUGGESTED LESSON", title: "Loose-lead doorway steps", subtitle: "Tailored to your dog’s pace", ctaLabel: "Open lesson", badge: "Step 2", mode: "personalised" as const },
+    { eyebrow: "PRACTISE TOGETHER", title: "Camera-guided session", subtitle: "Live cue & reward timing", ctaLabel: "Start practice", badge: "Step 3", mode: "camera" as const },
+    { eyebrow: "ASK LUX AI COACH", title: "Get unstuck mid-week", subtitle: "Ask what happened in practice", ctaLabel: "Ask LUX", badge: "Step 4", mode: "lux" as const },
+    { eyebrow: "PROGRESS HISTORY", title: "See what feels easier", subtitle: "Repeat or try the next skill", ctaLabel: "View history", badge: "Step 5", mode: "progress" as const },
+  ];
   const steps: WalkthroughStep[] = [];
   let current: WalkthroughStep | undefined;
   for (const block of stepSection?.blocks ?? []) {
     if (block.kind === "ordered") {
       const raw = block.items[0] ?? "";
       const title = raw.replace(/^\*\*\d+\.\s*/, "").replace(/\*\*$/, "");
-      current = { title, body: "", screen: { eyebrow: "ACADEMY LESSON", title, subtitle: "A small step for you and your dog", ctaLabel: "Continue", badge: "Concept preview" } };
+      const screen = stepScreens[steps.length] ?? {
+        eyebrow: "ACADEMY LESSON",
+        title,
+        subtitle: "A small step for you and your dog",
+        ctaLabel: "Continue",
+        badge: "Preview",
+        mode: "lesson" as const,
+      };
+      current = { title, body: "", screen };
       steps.push(current);
     } else if (block.kind === "paragraph" && current) current.body += `${current.body ? " " : ""}${block.text}`;
   }

@@ -3,8 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3000 -H 0.0.0.0",
     "build": "next build",
+    "start": "next start -p 3000 -H 0.0.0.0",
+    "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test:motion": "npm run build && node scripts/motion-regression.cjs --export",
     "test:motion:dev": "node scripts/motion-regression.cjs",
@@ -12,6 +14,11 @@
     "test:u06-content": "node scripts/u06-content-check.cjs"
   },
   "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-regular-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
     "motion": "14.14.0",
     "next": "16.4.6",
     "react": "19.3.1",

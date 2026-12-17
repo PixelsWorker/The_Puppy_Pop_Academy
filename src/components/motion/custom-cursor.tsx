@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { usePageTransition } from "./transition-provider";
@@ -11,7 +11,7 @@ export function CustomCursor() {
   const { allowed } = useMotionAllowed();
   useEffect(() => {
     const media = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const move = (event: MouseEvent) => { if (!allowed || !media.matches) { setVisible(false); return; } x.set(event.clientX - 18); y.set(event.clientY - 18); setVisible(!(event.target instanceof Element && !!event.target.closest('a,button,summary,input,textarea,select,[role="button"],.page-card,.tool-card,.bento-card'))); };
+    const move = (event: MouseEvent) => { if (!allowed || !media.matches) { setVisible(false); return; } x.set(event.clientX - 18); y.set(event.clientY - 18); setVisible(!(event.target instanceof Element && !!event.target.closest('a,button,summary,input,textarea,select,[role="button"],.page-card,.tool-card,.bento-card,.home-feature-card,.home-training-card'))); };
     const leave = () => setVisible(false);
     window.addEventListener("mousemove", move); document.addEventListener("mouseleave", leave);
     return () => { window.removeEventListener("mousemove", move); document.removeEventListener("mouseleave", leave); };
